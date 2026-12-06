@@ -384,7 +384,7 @@ function ticket(w, imArchiv) {
     const r = rest(w.deadline);
     meta += r ? '<span class="chip gold">⏰ noch ' + r + '</span>' : '<span class="chip bad">🔒 Deals geschlossen</span>';
   }
-  if (w.status === 'storniert') meta += '<span class="chip">✕ ' + (w.gewinner === 'N' ? 'niemand gewinnt' : 'storniert') + '</span>';
+  if (w.status === 'storniert') meta += '<span class="chip">✕ ' + (w.gewinner === 'N' ? (w.deals.length ? 'niemand gewinnt' : 'ohne Deals archiviert') : 'storniert') + '</span>';
   let res = '';
   if (w.status === 'entschieden') {
     const wp = w.bilanz.find(x => x.name === w.ersteller) || { betrag: 0 };
@@ -394,7 +394,7 @@ function ticket(w, imArchiv) {
   let tools = '<button class="ib' + (S.info === w.id ? ' on' : '') + '" data-info="' + w.id + '" aria-label="Info">ℹ️</button>';
   if (A) {
     if (w.status !== 'offen') tools += '<button class="ib" data-undo="' + w.id + '" aria-label="' + (imArchiv ? 'Zurückholen' : 'Rückgängig') + '">↩︎</button>';
-    if (!imArchiv) tools += '<button class="ib" data-arch="' + w.id + '" data-leer="' + (w.deals.length ? '' : '1') + '" aria-label="Entfernen">' + (w.status !== 'offen' || w.deals.length ? '📦' : '🗑️') + '</button>';
+    if (!imArchiv) tools += '<button class="ib" data-arch="' + w.id + '" data-leer="' + (w.deals.length ? '' : '1') + '" aria-label="Entfernen">' + '📦' + '</button>';
   }
   const deals = w.deals.length ? w.deals.map(x => '<span class="dc">' + esc(x.name) +
       (A && !imArchiv && w.status === 'offen' ? '<button class="dx" data-weg="' + w.id + '|' + esc(x.name) + '" aria-label="Deal löschen">✕</button>' : '') + '</span>').join('')
@@ -427,7 +427,7 @@ function bindListe() {
   document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { S.archivFilter = b.dataset.f; tap(); render(); });
   document.querySelectorAll('[data-weg]').forEach(b => b.onclick = () => { const [id, n] = b.dataset.weg.split('|'); admin('dealWeg', { id, name: n }, 'Deal von ' + n + ' bei Wette #' + id + ' löschen?'); });
   document.querySelectorAll('[data-undo]').forEach(b => b.onclick = () => admin('undo', { id: b.dataset.undo }, 'Wette #' + b.dataset.undo + ' wieder öffnen? Das Ergebnis wird entfernt.'));
-  document.querySelectorAll('[data-arch]').forEach(b => b.onclick = () => admin('arch', { id: b.dataset.arch }, b.dataset.leer ? 'Wette #' + b.dataset.arch + ' komplett löschen? Sie verschwindet überall.' : 'Wette #' + b.dataset.arch + ' jetzt ins Archiv? Offene Wetten werden storniert.'));
+  document.querySelectorAll('[data-arch]').forEach(b => b.onclick = () => admin('arch', { id: b.dataset.arch }, 'Wette #' + b.dataset.arch + ' jetzt ins Archiv?' + (b.dataset.leer ? '' : ' Offene Wetten werden storniert.')));
 }
 
 /* ---------- Rangliste ---------- */
