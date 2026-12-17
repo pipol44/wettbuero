@@ -101,6 +101,10 @@ input[type=datetime-local]{flex:1;background:#0a1322;border:1px solid var(--line
 
 <style>
 /* Tickets (Laufend / Archiv) */
+.tk-top{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.tk-top .ic{font-size:18px;line-height:1}
+.tk-top b{flex:1;font:800 19px/1 var(--cond);letter-spacing:.5px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk-top .stk{font:800 15px var(--cond);letter-spacing:.5px;color:#8ff0e2;background:rgba(99,230,210,.12);border-radius:8px;padding:3px 8px;white-space:nowrap}
 .tk{position:relative;border-radius:18px;margin-bottom:12px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 12px 28px rgba(0,0,0,.22)}
 .tk-hd{position:relative;display:flex;align-items:center;gap:12px;padding:13px 14px 12px;background:linear-gradient(115deg,var(--t,#1d3d55) 0%,rgba(15,26,44,0) 78%),linear-gradient(180deg,rgba(255,255,255,.03),transparent)}
 .tk-hd .ic{font-size:30px;line-height:1;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
@@ -400,9 +404,7 @@ function ticket(w, imArchiv) {
       (A && !imArchiv && w.status === 'offen' ? '<button class="dx" data-weg="' + w.id + '|' + esc(x.name) + '" aria-label="Deal löschen">✕</button>' : '') + '</span>').join('')
     : '<span class="empty">' + (imArchiv ? 'keine Deals' : 'noch keine Deals – wer hält dagegen?') + '</span>';
   return '<div class="tk s-' + sp + (w.status === 'entschieden' ? (w.gewinner === 'E' ? ' winW' : ' winD') : w.status === 'storniert' ? ' storno' : '') + '">' +
-    '<div class="tk-hd"><span class="ic">' + SPORT_ICON[sp] + '</span><div class="who"><small>Wettplatzierer</small><b>' + esc(w.ersteller) + '</b></div>' +
-    '<div class="stk">' + chf(w.einsatz) + '<small>CHF</small></div></div><div class="perf"></div>' +
-    '<div class="tk-bd"><h3>' + esc(w.text) + '</h3>' + (meta ? '<div class="chips">' + meta + '</div>' : '') +
+    '<div class="tk-bd"><div class="tk-top"><span class="ic">' + SPORT_ICON[sp] + '</span><b>' + esc(w.ersteller) + '</b><span class="stk">' + chf(w.einsatz) + ' CHF</span></div><h3>' + esc(w.text) + '</h3>' + (meta ? '<div class="chips">' + meta + '</div>' : '') +
     (w.status === 'entschieden' ? res : '<div class="dl"><span class="dlab">D</span><div class="dcs">' + deals + '</div></div>') +
     (S.info === w.id ? '<div class="info"><div><span>Erstellt</span><time>' + wann(w.erstellt) + '</time></div>' +
       (w.deadline ? '<div><span>Deadline</span><time>' + wann(w.deadline) + '</time></div>' : '') +
