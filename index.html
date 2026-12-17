@@ -100,28 +100,26 @@ input[type=datetime-local]{flex:1;background:#0a1322;border:1px solid var(--line
 </style>
 
 <style>
-/* Tickets (Laufend / Archiv) */
-.tk-top{display:flex;align-items:center;gap:8px;margin-bottom:7px}
-.tk-top .ic{font-size:18px;line-height:1}
-.tk-top b{flex:1;font:800 19px/1 var(--cond);letter-spacing:.5px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tk-top .stk{font:800 15px var(--cond);letter-spacing:.5px;color:#8ff0e2;background:rgba(99,230,210,.12);border-radius:8px;padding:3px 8px;white-space:nowrap}
-.tk{position:relative;border-radius:18px;margin-bottom:12px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 12px 28px rgba(0,0,0,.22)}
-.tk-hd{position:relative;display:flex;align-items:center;gap:12px;padding:13px 14px 12px;background:linear-gradient(115deg,var(--t,#1d3d55) 0%,rgba(15,26,44,0) 78%),linear-gradient(180deg,rgba(255,255,255,.03),transparent)}
-.tk-hd .ic{font-size:30px;line-height:1;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
-.tk-hd .who{flex:1}
-.tk-hd .who small{display:block;font:700 11px var(--cond);letter-spacing:2px;text-transform:uppercase;color:rgba(230,240,255,.72)}
-.tk-hd .who b{display:block;font:800 30px/1 var(--cond);letter-spacing:.5px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tk-hd .stk{text-align:right;font:800 30px/1 var(--cond);color:var(--tx)}
-.tk-hd .stk small{display:block;font:700 11px var(--cond);letter-spacing:2px;color:rgba(230,240,255,.72)}
-.s-fussball{--t:#1c7a5c}.s-hockey{--t:#2f6fae}.s-tennis{--t:#6f8a1f}.s-ski{--t:#4b5fd1}.s-f1{--t:#b23a58}.s-bier{--t:#a9772a}.s-allgemein{--t:#1f7f78}
-.tk .perf{margin:0 14px}.tk .perf:before,.tk .perf:after{background:var(--bg)}
-.tk-bd{padding:12px 14px 13px}
-.tk h3{font-size:16.5px;font-weight:700;line-height:1.35;color:#f1f6ff}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
-.chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:4px 9px;border-radius:99px;background:var(--card2);color:#b3c2d7;white-space:nowrap}
-.chip.gold{color:#ffdc91;background:rgba(255,212,119,.12)}.chip.bad{color:#ff98aa;background:rgba(255,113,136,.12)}
-.chip.ok{color:#bdf29a;background:rgba(169,239,120,.11)}.chip.stk{color:#8ff0e2;background:rgba(99,230,210,.12)}
-.dl{display:flex;gap:8px;align-items:center;margin-top:11px}
+/* Listen (Laufend / Archiv) – kompakte Tabelle */
+.wl{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:12px;box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.wh-row{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;padding:9px 12px 9px 15px;font:700 11px var(--cond);letter-spacing:2px;text-transform:uppercase;color:var(--dim);background:var(--bg2)}
+.wh-row .r{text-align:right}
+.wr{position:relative;border-top:1px solid var(--line)}
+.wr::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--t,#1d3d55)}
+.wr.storno{opacity:.6}
+.wh2{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding:10px 12px 10px 15px;text-align:left;background:none;border:0;color:inherit;cursor:pointer}
+.wr-ic{font-size:20px;line-height:1;text-align:center}
+.wr-m{min-width:0;display:flex;flex-direction:column;gap:2px}
+.wr-m b{font:800 17px/1.1 var(--cond);letter-spacing:.4px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wr-t{font-size:12.5px;color:#c3d0e4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wr-st{display:flex;gap:5px;flex-wrap:wrap;margin-top:3px}
+.ws{font-size:11.5px;font-weight:600;color:var(--mut);background:var(--card2);border-radius:99px;padding:2px 7px;white-space:nowrap}
+.ws.gold{color:#ffdc91;background:rgba(255,212,119,.12)}.ws.bad{color:#ff98aa;background:rgba(255,113,136,.12)}.ws.ok{color:#bdf29a;background:rgba(169,239,120,.11)}
+.wr-amt{font:800 20px/1 var(--cond);white-space:nowrap;text-align:right}
+.wr-amt small{font-size:11px;color:var(--mut);margin-left:3px;letter-spacing:.5px}
+.wr.winW .wr-amt{color:#8ff0e2}.wr.winD .wr-amt{color:#ffdc91}
+.wr-x{padding:2px 14px 13px 15px}
+.dl{display:flex;gap:8px;align-items:center;margin-top:4px}
 .dlab{font:800 13px var(--cond);color:var(--ink);background:var(--ice);border-radius:7px;padding:2px 7px;flex:none;letter-spacing:.5px}
 .dcs{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
 .dcs::-webkit-scrollbar{display:none}
@@ -129,20 +127,20 @@ input[type=datetime-local]{flex:1;background:#0a1322;border:1px solid var(--line
 .dc:not(:has(.dx)){padding-right:10px}
 .dx{width:20px;height:20px;border-radius:50%;background:rgba(255,113,136,.16);color:var(--loss);font-size:10px;line-height:1}
 .empty{color:var(--dim);font-size:13px;font-style:italic}
-.res{margin-top:11px;padding:11px 12px;border-radius:14px;background:linear-gradient(135deg,rgba(169,239,120,.14),rgba(169,239,120,.02));border:1px solid rgba(169,239,120,.2)}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:4px 9px;border-radius:99px;background:var(--card2);color:#b3c2d7;white-space:nowrap}
+.chip.ok{color:#bdf29a;background:rgba(169,239,120,.11)}.chip.bad{color:#ff98aa;background:rgba(255,113,136,.12)}
+.res{margin-top:6px;padding:9px 11px;border-radius:12px;background:linear-gradient(135deg,rgba(169,239,120,.14),rgba(169,239,120,.02));border:1px solid rgba(169,239,120,.2)}
 .res.d{background:linear-gradient(135deg,rgba(255,212,119,.15),rgba(255,212,119,.02));border-color:rgba(255,212,119,.25)}
-.res .t{font:800 19px var(--cond);letter-spacing:1px;text-transform:uppercase}
-.res .bil{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
-.tk-ft{display:flex;align-items:center;gap:7px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line)}
-.tk-ft .id{font:800 15px var(--cond);color:var(--dim);letter-spacing:1px}
+.res .t{font:800 17px var(--cond);letter-spacing:1px;text-transform:uppercase}
+.res .bil{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.tk-ft{display:flex;align-items:center;gap:7px;margin-top:10px;padding-top:9px;border-top:1px solid var(--line)}
+.tk-ft .id{font:800 14px var(--cond);color:var(--dim);letter-spacing:1px}
 .tk-ft .when{font-size:12px;color:var(--mut);margin-right:auto}
-.ib{width:36px;height:36px;border-radius:11px;background:var(--card2);border:1px solid var(--line);font-size:15px;color:var(--mut);flex:none}
+.ib{width:34px;height:34px;border-radius:10px;background:var(--card2);border:1px solid var(--line);font-size:14px;color:var(--mut);flex:none}
 .ib.on{background:var(--ice);color:var(--ink);border-color:var(--ice)}
-.info{margin-top:10px;padding:9px 11px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);font-size:12.5px}
+.info{margin-top:8px;padding:8px 10px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);font-size:12.5px}
 .info div{display:flex;justify-content:space-between;gap:8px;padding:3px 0}
 .info time{color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
-.tk.winW{border-color:rgba(99,230,210,.5)}.tk.winD{border-color:rgba(255,212,119,.5)}
-.tk.storno{opacity:.7}
 .seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin:0 0 12px}
 .seg button{flex:1;padding:10px;border-radius:10px;font-size:13px;font-weight:600;color:var(--mut)}
 .seg button.on{background:var(--card3);color:#9cf3e6;box-shadow:inset 0 0 0 1px rgba(99,230,210,.18)}
@@ -381,48 +379,61 @@ async function senden() {
 }
 
 /* ---------- Tickets ---------- */
-function ticket(w, imArchiv) {
-  const d = S.d, A = d.admin, sp = w.sport || erkenne(w.text);
-  let meta = '';
-  if (w.status === 'offen' && w.deadline) {
-    const r = rest(w.deadline);
-    meta += r ? '<span class="chip gold">⏰ noch ' + r + '</span>' : '<span class="chip bad">🔒 Deals geschlossen</span>';
+function wl(list, imArchiv) {
+  return '<div class="wl"><div class="wh-row"><span></span><span>Wette</span><span class="r">CHF</span></div>' + list.map(w => row(w, imArchiv)).join('') + '</div>';
+}
+function row(w, imArchiv) {
+  const d = S.d, A = d.admin, sp = w.sport || erkenne(w.text), open = S.info === w.id;
+  const cls = 's-' + sp + (w.status === 'entschieden' ? (w.gewinner === 'E' ? ' winW' : ' winD') : w.status === 'storniert' ? ' storno' : '');
+  let st;
+  if (w.status === 'offen') {
+    st = '<span class="ws">🤝 ' + w.deals.length + '</span>';
+    if (w.deadline) { const r = rest(w.deadline); st += r ? '<span class="ws gold">⏰ ' + r + '</span>' : '<span class="ws bad">🔒 zu</span>'; }
+  } else if (w.status === 'entschieden') {
+    st = '<span class="ws ' + (w.gewinner === 'E' ? 'ok' : 'gold') + '">🏆 ' + (w.gewinner === 'E' ? esc(w.ersteller) + ' gewinnt' : 'Dealer gewinnen') + '</span>';
+  } else {
+    st = '<span class="ws">✕ ' + (w.gewinner === 'N' ? (w.deals.length ? 'niemand gewinnt' : 'ohne Deals archiviert') : 'storniert') + '</span>';
   }
-  if (w.status === 'storniert') meta += '<span class="chip">✕ ' + (w.gewinner === 'N' ? (w.deals.length ? 'niemand gewinnt' : 'ohne Deals archiviert') : 'storniert') + '</span>';
-  let res = '';
-  if (w.status === 'entschieden') {
-    const wp = w.bilanz.find(x => x.name === w.ersteller) || { betrag: 0 };
-    res = '<div class="res' + (w.gewinner === 'E' ? '' : ' d') + '"><div class="t">🏆 ' + (w.gewinner === 'E' ? esc(w.ersteller) + ' gewinnt' : 'Dealer gewinnen') + '</div>' +
-      '<div class="bil">' + w.bilanz.map(x => '<span class="chip ' + (x.betrag >= 0 ? 'ok' : 'bad') + '">' + esc(x.name) + ' ' + chf(x.betrag, true) + '</span>').join('') + '</div></div>';
-  }
-  let tools = '<button class="ib' + (S.info === w.id ? ' on' : '') + '" data-info="' + w.id + '" aria-label="Info">ℹ️</button>';
-  if (A) {
-    if (w.status !== 'offen') tools += '<button class="ib" data-undo="' + w.id + '" aria-label="' + (imArchiv ? 'Zurückholen' : 'Rückgängig') + '">↩︎</button>';
-    if (!imArchiv) tools += '<button class="ib" data-arch="' + w.id + '" data-leer="' + (w.deals.length ? '' : '1') + '" aria-label="Entfernen">' + '📦' + '</button>';
-  }
-  const deals = w.deals.length ? w.deals.map(x => '<span class="dc">' + esc(x.name) +
-      (A && !imArchiv && w.status === 'offen' ? '<button class="dx" data-weg="' + w.id + '|' + esc(x.name) + '" aria-label="Deal löschen">✕</button>' : '') + '</span>').join('')
-    : '<span class="empty">' + (imArchiv ? 'keine Deals' : 'noch keine Deals – wer hält dagegen?') + '</span>';
-  return '<div class="tk s-' + sp + (w.status === 'entschieden' ? (w.gewinner === 'E' ? ' winW' : ' winD') : w.status === 'storniert' ? ' storno' : '') + '">' +
-    '<div class="tk-bd"><div class="tk-top"><span class="ic">' + SPORT_ICON[sp] + '</span><b>' + esc(w.ersteller) + '</b><span class="stk">' + chf(w.einsatz) + ' CHF</span></div><h3>' + esc(w.text) + '</h3>' + (meta ? '<div class="chips">' + meta + '</div>' : '') +
-    (w.status === 'entschieden' ? res : '<div class="dl"><span class="dlab">D</span><div class="dcs">' + deals + '</div></div>') +
-    (S.info === w.id ? '<div class="info"><div><span>Erstellt</span><time>' + wann(w.erstellt) + '</time></div>' +
+  let x = '';
+  if (open) {
+    if (w.status === 'entschieden') {
+      const bil = w.bilanz.map(b => '<span class="chip ' + (b.betrag >= 0 ? 'ok' : 'bad') + '">' + esc(b.name) + ' ' + chf(b.betrag, true) + '</span>').join('');
+      x += '<div class="res' + (w.gewinner === 'E' ? '' : ' d') + '"><div class="t">🏆 ' + (w.gewinner === 'E' ? esc(w.ersteller) + ' gewinnt' : 'Dealer gewinnen') + '</div><div class="bil">' + bil + '</div></div>';
+    } else {
+      const deals = w.deals.length ? w.deals.map(y => '<span class="dc">' + esc(y.name) +
+          (A && !imArchiv && w.status === 'offen' ? '<button class="dx" data-weg="' + w.id + '|' + esc(y.name) + '" aria-label="Deal löschen">✕</button>' : '') + '</span>').join('')
+        : '<span class="empty">' + (imArchiv ? 'keine Deals' : 'noch keine Deals – wer hält dagegen?') + '</span>';
+      x += '<div class="dl"><span class="dlab">D</span><div class="dcs">' + deals + '</div></div>';
+    }
+    x += '<div class="info">' +
       (w.deadline ? '<div><span>Deadline</span><time>' + wann(w.deadline) + '</time></div>' : '') +
-      (w.deals.length ? w.deals.map(x => '<div><span>🤝 ' + esc(x.name) + '</span><time>' + wann(x.zeit) + '</time></div>').join('') : '<div><span>Noch keine Deals</span></div>') +
-      (w.entschieden ? '<div><span>✅ eingetragen von ' + esc(w.entschiedenVon) + '</span><time>' + wann(w.entschieden) + '</time></div>' : '') + '</div>' : '') +
-    '<div class="tk-ft"><span class="id">#' + w.id + '</span><span class="when">' + wann(w.erstellt) + '</span>' + tools + '</div></div></div>';
+      (w.deals.length ? w.deals.map(y => '<div><span>🤝 ' + esc(y.name) + '</span><time>' + wann(y.zeit) + '</time></div>').join('') : '<div><span>Noch keine Deals</span></div>') +
+      (w.entschieden ? '<div><span>✅ eingetragen von ' + esc(w.entschiedenVon) + '</span><time>' + wann(w.entschieden) + '</time></div>' : '') + '</div>';
+    let tools = '';
+    if (A) {
+      if (w.status !== 'offen') tools += '<button class="ib" data-undo="' + w.id + '" aria-label="' + (imArchiv ? 'Zurückholen' : 'Rückgängig') + '">↩︎</button>';
+      if (!imArchiv) tools += '<button class="ib" data-arch="' + w.id + '" data-leer="' + (w.deals.length ? '' : '1') + '" aria-label="Entfernen">📦</button>';
+    }
+    x += '<div class="tk-ft"><span class="id">#' + w.id + '</span><span class="when">' + wann(w.erstellt) + '</span>' + tools + '</div>';
+  }
+  return '<div class="wr ' + cls + '">' +
+    '<button class="wh2" data-info="' + w.id + '" aria-expanded="' + open + '">' +
+      '<span class="wr-ic">' + SPORT_ICON[sp] + '</span>' +
+      '<span class="wr-m"><b>' + esc(w.ersteller) + '</b><span class="wr-t">' + esc(w.text) + '</span><span class="wr-st">' + st + '</span></span>' +
+      '<span class="wr-amt">' + chf(w.einsatz) + '<small>CHF</small></span>' +
+    '</button>' + (open ? '<div class="wr-x">' + x + '</div>' : '') + '</div>';
 }
 function viewLauf() {
   const l = S.d.laufend, o = l.filter(w => w.status === 'offen').length;
   return '<h1>Laufend<small>' + o + ' offen · ' + (l.length - o) + ' entschieden</small></h1><main>' +
-    (l.length ? l.map(w => ticket(w, false)).join('') : '<div class="center"><b>Ruhig hier</b>Gerade keine Wetten. Zeit für eine neue? 🎲</div>') + '</main>';
+    (l.length ? wl(l, false) : '<div class="center"><b>Ruhig hier</b>Gerade keine Wetten. Zeit für eine neue? 🎲</div>') + '</main>';
 }
 function viewArch() {
   const d = S.d, mine = S.archivFilter === 'mine';
   const l = d.archiv.filter(w => !mine || w.ersteller === d.ich || w.deals.some(x => x.name === d.ich));
   return '<h1>Archiv<small>' + l.length + ' Wetten</small></h1><main><div class="seg">' +
     [['alle', 'Alle'], ['mine', 'Nur meine']].map(o => '<button data-f="' + o[0] + '" class="' + (S.archivFilter === o[0] ? 'on' : '') + '">' + o[1] + '</button>').join('') + '</div>' +
-    (l.length ? l.map(w => ticket(w, true)).join('') : '<div class="center"><b>Noch leer</b>Entschiedene Wetten landen hier.</div>') + '</main>';
+    (l.length ? wl(l, true) : '<div class="center"><b>Noch leer</b>Entschiedene Wetten landen hier.</div>') + '</main>';
 }
 function bindListe() {
   document.querySelectorAll('[data-info]').forEach(b => b.onclick = () => { const id = Number(b.dataset.info); S.info = S.info === id ? null : id; tap(); const y = scrollY; render(); scrollTo(0, y); });
